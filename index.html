@@ -248,7 +248,7 @@ main{flex:1; padding:clamp(1.1rem,3vw,2.2rem) clamp(1rem,4vw,3rem) 3rem}
 /* ---------- practice settings menu ---------- */
 .controls{
   background:var(--panel); color:var(--ink); border-radius:var(--r-lg); box-shadow:var(--shadow);
-  padding:1.1rem 1.2rem 1.3rem; display:flex; flex-direction:column; gap:1.15rem;
+  padding:1.1rem 1.2rem 1.3rem; display:flex; flex-direction:column; gap:1.15rem; position:relative;
   --focus: var(--frame);
   animation:rise .7s .12s var(--out-expo) both;
 }
@@ -343,7 +343,8 @@ main{flex:1; padding:clamp(1.1rem,3vw,2.2rem) clamp(1rem,4vw,3rem) 3rem}
 
 /* ---------- stage: arched niche between columns ---------- */
 .stage{display:grid; grid-template-columns:52px minmax(0,1fr) 52px; gap:clamp(.8rem,1.8vw,1.6rem); align-items:stretch}
-.column{display:flex; flex-direction:column; align-items:center; color:var(--ochre); padding-top:clamp(40px,8vw,86px); animation:col-in 1s .2s var(--out-expo) both}
+.column{display:flex; flex-direction:column; align-items:center; color:var(--ochre); padding-top:clamp(40px,8vw,86px); animation:col-in 1s .2s var(--out-expo) both; transform-origin:50% 100%; transition:scale .5s var(--out-expo), opacity .35s}
+body.cols-down .column{scale:1 0; opacity:0; transition:scale .35s cubic-bezier(.5,0,.75,0), opacity .3s .05s}
 .column .cap{width:52px; height:30px; flex:none}
 .column .base{width:52px; height:22px; flex:none}
 .column .shaft{flex:1; width:30px; margin:1px 0; border-radius:4px; border:1.6px solid currentColor;
@@ -721,14 +722,14 @@ body.space-on .dentils, body.space-on .brand p{opacity:.35; transition:opacity .
 .panel-wrap.rumble{animation:rumble .09s linear infinite}
 @keyframes rumble{0%{transform:translate(0,0)} 25%{transform:translate(-2px,1px)} 50%{transform:translate(2px,-1px)} 75%{transform:translate(-1px,-2px)} 100%{transform:translate(1px,2px)}}
 .panel-wrap.launch{animation:launch .85s cubic-bezier(.55,0,.9,.35) forwards}
-@keyframes launch{0%{transform:translateY(0)} 12%{transform:translateY(8px) scaleY(.97)} 100%{transform:translateY(-135vh) scaleY(1.04)}}
-.panel-wrap.gone{transform:translateY(-135vh)}
+@keyframes launch{0%{transform:translateY(0)} 12%{transform:translateY(8px) scaleY(.97)} 70%{opacity:1} 100%{transform:translateY(-135vh) scaleY(1.04); opacity:0}}
+.panel-wrap.gone{transform:translateY(-135vh); opacity:0}
 .panel-wrap.land{animation:land .95s cubic-bezier(.2,.9,.3,1) forwards}
 @keyframes land{0%{transform:translateY(-135vh)} 72%{transform:translateY(12px) scaleY(.96)} 86%{transform:translateY(-5px)} 100%{transform:none}}
 body.space-on .column{color:#5fe3ff; filter:drop-shadow(0 0 6px rgba(45,226,255,.7)); transition:color .4s, filter .4s}
 /* the practice panel turns into mission control */
 .controls{transition:background-color .45s var(--out-quint), color .45s var(--out-quint), box-shadow .45s var(--out-quint), border-radius .45s var(--out-quint)}
-.controls.console{background:#0a1022; color:#bfefff; border-radius:14px; box-shadow:0 0 0 2px #2de2ff inset, 0 0 40px rgba(45,226,255,.35), var(--shadow); --panel-2:#12203f; --panel-3:#1c2f57; --frame:#2de2ff; --ink:#d8f6ff; --ink-soft:#7fcde6; --ochre:#2de2ff; position:relative; overflow:hidden}
+.controls.console{background:#0a1022; color:#bfefff; border-radius:14px; box-shadow:0 0 0 2px #2de2ff inset, 0 0 40px rgba(45,226,255,.35), var(--shadow); --panel-2:#12203f; --panel-3:#1c2f57; --frame:#2de2ff; --ink:#d8f6ff; --ink-soft:#7fcde6; --ochre:#2de2ff; overflow:hidden}
 .controls.console::after{content:""; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(120,220,255,.06) 0 2px, transparent 2px 4px); animation:scan 1.2s linear infinite}
 @keyframes scan{to{background-position:0 8px}}
 .controls.console .controls-head .badge{background:#2de2ff; color:#04101f; box-shadow:0 0 14px #2de2ff}
@@ -736,11 +737,12 @@ body.space-on .column{color:#5fe3ff; filter:drop-shadow(0 0 6px rgba(45,226,255,
 .controls.console .seg.track input:checked + span, .controls.console .stage-grid input:checked + span{color:#04101f}
 .controls.console .stage-grid input:checked + span{box-shadow:0 0 10px rgba(45,226,255,.7)}
 .controls.console .bar span{background:#2de2ff; box-shadow:0 0 8px #2de2ff}
-.readout{display:flex; align-items:center; gap:.5rem; font-family:var(--font-px); font-size:.85rem; color:#9fe8ff; padding:.5rem .7rem; border-radius:10px; background:#060b18; box-shadow:inset 0 0 0 1px rgba(45,226,255,.4); animation:rise .35s var(--out-expo) both}
+.controls.console .controls-head p{display:none}
+.readout{display:flex; align-items:center; gap:.45rem; margin:.1rem 0 0; font-family:var(--font-px); font-size:.72rem; line-height:1.35rem; color:#9fe8ff; white-space:nowrap; animation:rise .35s var(--out-expo) both}
 .readout .led{width:9px; height:9px; border-radius:50%; background:#3dff9a; box-shadow:0 0 8px #3dff9a; animation:blink .5s steps(2) infinite}
 .readout .led:nth-child(2){background:#ffd23d; box-shadow:0 0 8px #ffd23d; animation-delay:.17s}
 .readout .led:nth-child(3){background:#ff4d6d; box-shadow:0 0 8px #ff4d6d; animation-delay:.33s}
-.readout b{margin-left:auto; font-weight:400; font-size:1rem; color:#fff}
+.readout b{margin-left:auto; font-weight:400; font-size:.8rem; color:#fff}
 @keyframes blink{50%{opacity:.25}}
 
 /* ===== arcade 10-in-a-row ===== */
@@ -794,13 +796,14 @@ body.flash-mode .meta .stage-no{background:var(--panel-2)}
 /* the two landings */
 .panel-wrap.land-smash{animation:land-smash .75s both}
 @keyframes land-smash{
-  0%{transform:translateY(-135vh) scale(1); animation-timing-function:cubic-bezier(.6,0,.95,.5)}
+  0%{transform:translateY(-135vh) scale(1); opacity:0; animation-timing-function:cubic-bezier(.6,0,.95,.5)}
+  30%{opacity:1}
   62%{transform:translateY(0) scaleY(1.04) scaleX(.97); animation-timing-function:ease-out}
   72%{transform:translateY(16px) scaleY(.8) scaleX(1.1); animation-timing-function:ease-out}
   86%{transform:translateY(-8px) scaleY(1.05) scaleX(.97)}
   100%{transform:none}}
 .panel-wrap.land-soft{animation:land-soft 1.15s cubic-bezier(.16,1,.3,1) both}
-@keyframes land-soft{0%{transform:translateY(-135vh)} 100%{transform:none}}
+@keyframes land-soft{0%{transform:translateY(-135vh); opacity:0} 25%{opacity:1} 100%{transform:none; opacity:1}}
 .panel-wrap{transform-origin:50% 100%}
 @media (prefers-reduced-motion: reduce){ .deck .flip-inner{transition:none} }
 
@@ -809,6 +812,11 @@ body.flash-mode .meta .stage-no{background:var(--panel-2)}
   body.flash-mode .flash-nav .btn{padding:.65rem .85rem; font-size:.98rem}
   body.flash-mode .flash-nav .btn kbd{display:none}
   body.flash-mode .flash-nav .count{font-size:.7rem}
+}
+/* phones: dim the tab row and settings button in space so the mission text reads cleanly over them */
+@media (max-width:900px){
+  .tabs, .ctl-trigger{transition:filter .4s var(--out-quint)}
+  body.space-on .tabs, body.space-on .ctl-trigger{filter:opacity(.18)}
 }
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem('latin1-vocab-v1')||'{}').settings;if(t&&t.theme&&t.theme!=='auto')document.documentElement.dataset.theme=t.theme}catch(e){}</script>
@@ -2421,10 +2429,10 @@ async function launchTo(){
   const say = t => { txt.textContent = t; txt.classList.add('show'); };
   body.classList.add('space-lock', 'space-on'); Stars.start();
   ctl.classList.add('console'); head.textContent = 'MISSION CONTROL'; sub.textContent = toFlash ? 'Destination: Flashcards' : 'Destination: Typing';
-  const ro = document.createElement('div'); ro.className = 'readout'; ro.innerHTML = '<span class="led"></span><span class="led"></span><span class="led"></span><span>SYSTEMS GO</span><b id="t-minus">GO</b>';
-  ctl.querySelector('.controls-head').after(ro);
+  const ro = document.createElement('div'); ro.className = 'readout'; ro.innerHTML = `<span class="led"></span><span class="led"></span><span class="led"></span><span>TO ${toFlash ? 'FLASHCARDS' : 'TYPING'}</span><b id="t-minus">GO</b>`;
+  head.after(ro); // sits where the subtitle was, so the panel keeps its size
   const tm = () => ro.querySelector('#t-minus');
-  await wait(150); tm().textContent = 'GO'; SFX.beep(true); SFX.ignition(); say('LIFTOFF!');
+  await wait(150); tm().textContent = 'GO'; SFX.beep(true); SFX.ignition(); say('LIFTOFF!'); body.classList.add('cols-down');
   wrap.classList.remove('rumble'); wrap.classList.add('launch'); Stars.set(3.2);
   const r0 = panelRect();
   FX.exhaust(()=>{ const r = card().getBoundingClientRect(); return {x:r.left+r.width/2, y:r.bottom-6, w:r.width*.35}; }, true, 850);
@@ -2457,7 +2465,7 @@ async function launchTo(){
     await wait(500);
   }
   wrap.classList.remove(landCls); card().querySelectorAll('.deck-under').forEach(u=>u.classList.remove('slam')); txt.classList.remove('show'); planet.classList.remove('up');
-  ctl.classList.remove('console'); head.textContent = keep[0]; sub.textContent = keep[1]; ro.remove();
+  ctl.classList.remove('console'); head.textContent = keep[0]; sub.textContent = keep[1]; ro.remove(); body.classList.remove('cols-down');
   body.classList.remove('space-on');
   await wait(500); Stars.stop(); body.classList.remove('space-lock'); launching = false;
   placeAllThumbs(); if (S().mode === 'type') focusAns(); else $('#next-card')?.focus({preventScroll:true});
