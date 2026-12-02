@@ -2421,13 +2421,10 @@ async function launchTo(){
   const say = t => { txt.textContent = t; txt.classList.add('show'); };
   body.classList.add('space-lock', 'space-on'); Stars.start();
   ctl.classList.add('console'); head.textContent = 'MISSION CONTROL'; sub.textContent = toFlash ? 'Destination: Flashcards' : 'Destination: Typing';
-  const ro = document.createElement('div'); ro.className = 'readout'; ro.innerHTML = '<span class="led"></span><span class="led"></span><span class="led"></span><span>SYSTEMS GO</span><b id="t-minus">T-3</b>';
+  const ro = document.createElement('div'); ro.className = 'readout'; ro.innerHTML = '<span class="led"></span><span class="led"></span><span class="led"></span><span>SYSTEMS GO</span><b id="t-minus">GO</b>';
   ctl.querySelector('.controls-head').after(ro);
   const tm = () => ro.querySelector('#t-minus');
-  await wait(350); SFX.beep(); say('T-MINUS 3');
-  await wait(330); tm().textContent = 'T-2'; SFX.beep(); say('T-MINUS 2'); wrap.classList.add('rumble');
-  await wait(330); tm().textContent = 'T-1'; SFX.beep(); say('T-MINUS 1');
-  await wait(330); tm().textContent = 'GO'; SFX.beep(true); SFX.ignition(); say('LIFTOFF!');
+  await wait(150); tm().textContent = 'GO'; SFX.beep(true); SFX.ignition(); say('LIFTOFF!');
   wrap.classList.remove('rumble'); wrap.classList.add('launch'); Stars.set(3.2);
   const r0 = panelRect();
   FX.exhaust(()=>{ const r = card().getBoundingClientRect(); return {x:r.left+r.width/2, y:r.bottom-6, w:r.width*.35}; }, true, 850);
